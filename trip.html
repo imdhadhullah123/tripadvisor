@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trip Advisor Clone with Search & Booking</title>
+<style>
+/* ===== General Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  line-height: 1.6;
+  background: #fff;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+h2 {
+  color: #00765a;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* ===== Header ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: #00765a;
+}
+.logo span {
+  color: #000;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+}
+nav ul li {
+  margin-left: 25px;
+}
+nav ul li a {
+  font-weight: 500;
+}
+nav ul li a.active,
+nav ul li a:hover {
+  color: #00765a;
+}
+#menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')
+    center/cover no-repeat;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+.hero-content {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 10px;
+}
+.hero h1 {
+  font-size: 48px;
+}
+.hero p {
+  margin: 15px 0;
+  font-size: 18px;
+}
+.btn {
+  background: #00765a;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #005a45;
+}
+
+/* ===== Section Containers ===== */
+section {
+  padding: 60px 40px;
+}
+
+/* ===== Search Bars ===== */
+.search-bar {
+  max-width: 600px;
+  margin: 10px auto 30px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.search-bar input {
+  flex: 1 1 150px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* ===== Destinations ===== */
+.destinations-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card h3 {
+  margin: 15px;
+  color: #00765a;
+}
+.card p {
+  margin: 0 15px 20px;
+}
+
+/* ===== Hotel & Restaurant ===== */
+.hotels-container,
+.restaurants-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.hotel,
+.restaurant {
+  background: white;
+  padding-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.hotel img,
+.restaurant img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.hotel h3,
+.restaurant h3 {
+  margin: 15px;
+  color: #00765a;
+}
+.hotel p,
+.restaurant p {
+  margin: 0 15px 10px;
+}
+.hotel button,
+.restaurant button {
+  margin-left: 15px;
+}
+
+/* Booking Lists */
+.booking-list {
+  max-width: 600px;
+  margin: 10px auto 30px;
+  background: #f1f8f5;
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 0 8px rgba(0, 118, 90, 0.2);
+}
+.booking-list h4 {
+  margin-bottom: 10px;
+  color: #005a45;
+}
+.booking-list ul {
+  list-style: inside disc;
+}
+.booking-list ul li {
+  margin-bottom: 6px;
+}
+
+/* ===== Flights ===== */
+.flight-form {
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+.flight-form input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.flight-form button {
+  margin-top: 10px;
+}
+#flightMessage {
+  color: #00765a;
+  margin-top: 10px;
+}
+
+/* ===== Reviews ===== */
+.reviews {
+  background: #f9f9f9;
+}
+.reviews-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.review {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 300px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Contact ===== */
+form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+form input,
+form textarea {
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+#formMessage {
+  margin-top: 10px;
+  color: #00765a;
+  text-align: center;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #00765a;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* ===== Modal (Gallery) ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 2000;
+  padding: 20px;
+}
+.modal.active {
+  display: flex;
+}
+.modal-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 900px;
+}
+.modal-content img {
+  width: 250px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+.close-btn {
+  background: #00765a;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.close-btn:hover {
+  background: #005a45;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    display: none;
+  }
+  nav ul.active {
+    display: flex;
+  }
+  #menu-toggle {
+    display: block;
+  }
+  .hero h1 {
+    font-size: 36px;
+  }
+  .modal-content img {
+    width: 100%;
+    height: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">Trip<span>Advisor</span></div>
+  <nav>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#hotels">Hotels</a></li>
+      <li><a href="#restaurants">Restaurants</a></li>
+      <li><a href="#flights">Flights</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div id="menu-toggle">☰</div>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Explore the World with Us</h1>
+    <p>Your one-stop travel guide for destinations, hotels, flights, and restaurants.</p>
+    <button class="btn" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">Start Exploring</button>
+  </div>
+</section>
+
+<section id="destinations">
+  <h2>Popular Destinations</h2>
+  <div class="search-bar">
+    <input type="text" id="destinationSearch" placeholder="Search destinations..." />
+  </div>
+  <div class="destinations-container" id="destinationsContainer">
+    <!-- Destination cards generated by JS -->
+  </div>
+</section>
+
+<section id="hotels">
+  <h2>Hotels</h2>
+  <div class="search-bar">
+    <input type="text" id="hotelSearch" placeholder="Search hotels by name..." />
+  </div>
+  <div class="hotels-container" id="hotelsContainer">
+    <!-- Hotel cards generated by JS -->
+  </div>
+  <div class="booking-list" id="hotelBookings">
+    <h4>Your Hotel Bookings:</h4>
+    <ul id="hotelBookingList"></ul>
+  </div>
+</section>
+
+<section id="restaurants">
+  <h2>Restaurants</h2>
+  <div class="restaurants-container" id="restaurantsContainer">
+    <!-- Restaurant cards generated by JS -->
+  </div>
+</section>
+
+<section id="flights">
+  <h2>Book a Flight</h2>
+  <form id="flightForm" class="flight-form">
+    <input type="text" id="flightFrom" placeholder="From (City or Airport)" required />
+    <input type="text" id="flightTo" placeholder="To (City or Airport)" required />
+    <input type="date" id="flightDate" required />
+    <button type="submit" class="btn">Book Flight</button>
+  </form>
+  <div class="booking-list" id="flightBookings">
+    <h4>Your Flight Bookings:</h4>
+    <ul id="flightBookingList"></ul>
+  </div>
+  <div id="flightMessage"></div>
+</section>
+
+<section id="reviews" class="reviews">
+  <h2>User Reviews</h2>
+  <div class="reviews-container">
+    <div class="review">
+      <h4>John Doe</h4>
+      <p>TripAdvisor made my travel planning so easy! Highly recommend.</p>
+    </div>
+    <div class="review">
+      <h4>Jane Smith</h4>
+      <p>Great selection of hotels and the flight booking was seamless.</p>
+    </div>
+    <div class="review">
+      <h4>Emily Clark</h4>
+      <p>Loved exploring the destinations and the restaurant suggestions!</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required />
+    <input type="email" id="email" placeholder="Your Email" required />
+    <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+  <div id="formMessage"></div>
+</section>
+
+<footer>
+  <p>© 2025 TripAdvisor Clone. All rights reserved.</p>
+</footer>
+
+<!-- Gallery Modal -->
+<div id="galleryModal" class="modal">
+  <div class="modal-content" id="modalImages"></div>
+  <button class="close-btn" id="closeModal">Close</button>
+</div>
+
+<script>
+/* ===== Responsive Nav Toggle ===== */
+const menuToggle = document.getElementById('menu-toggle');
+const navUl = document.querySelector('nav ul');
+menuToggle.addEventListener('click', () => {
+  navUl.classList.toggle('active');
+});
+
+/* ===== Data ===== */
+const destinations = [
+  { id: "bali", name: "Bali, Indonesia", desc: "Tropical paradise with beaches, temples & rice terraces.", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" },
+  { id: "maldives", name: "Maldives", desc: "Crystal-clear waters, luxury resorts & stunning coral reefs.", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
+  { id: "rome", name: "Rome, Italy", desc: "Historic ruins, art, & delicious Italian cuisine.", img: "https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=600&q=80" },
+  { id: "dubai", name: "Dubai, UAE", desc: "Modern architecture, shopping, and desert adventures.", img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" },
+  { id: "london", name: "London, UK", desc: "Iconic landmarks, museums, and vibrant culture.", img: "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=600&q=80" },
+  { id: "sydney", name: "Sydney, Australia", desc: "Beautiful harbor, beaches, and the Opera House.", img: "https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=600&q=80" },
+  { id: "newyork", name: "New York City, USA", desc: "The city that never sleeps with endless attractions.", img: "https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=600&q=80" },
+  { id: "tokyo", name: "Tokyo, Japan", desc: "High-tech, tradition, and amazing food.", img: "https://images.unsplash.com/photo-1505678261036-a3fcc5e884ee?auto=format&fit=crop&w=600&q=80" },
+  { id: "singapore", name: "Singapore", desc: "Clean city, gardens, and amazing culinary delights.", img: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=600&q=80" },
+  { id: "paris", name: "Paris, France", desc: "Romantic city of lights, fashion, and art.", img: "https://images.unsplash.com/photo-1522098543979-ffc7f79d64a9?auto=format&fit=crop&w=600&q=80" }
+];
+
+const galleries = {
+  bali: [
+    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+  ],
+  maldives: [
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1526483360412-f4dbaf036963?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1526481280690-9067fef55d8c?auto=format&fit=crop&w=800&q=80"
+  ],
+  rome: [
+    "https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1526481280690-9067fef55d8c?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1533664732249-94a8a1bba4d0?auto=format&fit=crop&w=800&q=80"
+  ],
+  dubai: [
+    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1526483360412-f4dbaf036963?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1562072540-47e1a84a76e5?auto=format&fit=crop&w=800&q=80"
+  ],
+  london: [
+    "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1473959383414-b17d7ea8d7f6?auto=format&fit=crop&w=800&q=80"
+  ],
+  sydney: [
+    "https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1518509562904-8e4ce14068d4?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80"
+  ],
+  newyork: [
+    "https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=800&q=80"
+  ],
+  tokyo: [
+    "https://images.unsplash.com/photo-1505678261036-a3fcc5e884ee?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1505678261036-a3fcc5e884ee?auto=format&fit=crop&w=800&q=80"
+  ],
+  singapore: [
+    "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1526481280690-9067fef55d8c?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1526481280690-9067fef55d8c?auto=format&fit=crop&w=800&q=80"
+  ],
+  paris: [
+    "https://images.unsplash.com/photo-1522098543979-ffc7f79d64a9?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1522098543979-ffc7f79d64a9?auto=format&fit=crop&w=800&q=80"
+  ]
+};
+
+const hotels = [
+  {
+    id: "mountainEscape",
+    name: "Mountain Escape Lodge",
+    city: "bali",
+    desc: "Cozy mountain lodge with stunning views and warm hospitality.",
+    img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "urbanCity",
+    name: "Urban City Hotel",
+    city: "singapore",
+    desc: "Modern hotel in the heart of the city with excellent amenities.",
+    img: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "seaBreeze",
+    name: "Sea Breeze Dine",
+    city: "maldives",
+    desc: "Beachfront hotel with access to beautiful coral reefs and dining.",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80"
+  }
+];
+
+const restaurants = [
+  {
+    id: "baliBites",
+    name: "Bali Bites",
+    city: "bali",
+    desc: "Authentic Balinese cuisine with fresh, local ingredients.",
+    img: "https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "urbanEats",
+    name: "Urban Eats",
+    city: "singapore",
+    desc: "Trendy restaurant serving international fusion dishes.",
+    img: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=400&q=80"
+  },
+  {
+    id: "seafoodParadise",
+    name: "Seafood Paradise",
+    city: "maldives",
+    desc: "Fresh seafood with an oceanfront dining experience.",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80"
+  }
+];
+
+/* ===== Generate Destination Cards ===== */
+const destinationsContainer = document.getElementById('destinationsContainer');
+function displayDestinations(filter = '') {
+  destinationsContainer.innerHTML = '';
+  const filtered = destinations.filter(d =>
+    d.name.toLowerCase().includes(filter.toLowerCase())
+  );
+  filtered.forEach(dest => {
+    const card = document.createElement('div');
+    card.classList.add('card');
+    card.dataset.city = dest.id;
+    card.innerHTML = `
+      <img src="${dest.img}" alt="${dest.name}" loading="lazy" />
+      <h3>${dest.name}</h3>
+      <p>${dest.desc}</p>
+    `;
+    destinationsContainer.appendChild(card);
+  });
+}
+displayDestinations();
+
+/* Destination Search */
+const destinationSearch = document.getElementById('destinationSearch');
+destinationSearch.addEventListener('input', e => {
+  displayDestinations(e.target.value);
+});
+
+/* ===== Modal Logic for Gallery ===== */
+const modal = document.getElementById('galleryModal');
+const modalImages = document.getElementById('modalImages');
+const closeModal = document.getElementById('closeModal');
+
+destinationsContainer.addEventListener('click', e => {
+  let card = e.target.closest('.card');
+  if (!card) return;
+  const city = card.dataset.city;
+  modalImages.innerHTML = '';
+  if (galleries[city]) {
+    galleries[city].forEach(url => {
+      const img = document.createElement('img');
+      img.src = url;
+      modalImages.appendChild(img);
+    });
+  }
+  modal.classList.add('active');
+});
+closeModal.addEventListener('click', () => modal.classList.remove('active'));
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.classList.remove('active');
+});
+
+/* ===== Hotels ===== */
+const hotelsContainer = document.getElementById('hotelsContainer');
+const hotelSearch = document.getElementById('hotelSearch');
+
+function displayHotels(filter = '') {
+  hotelsContainer.innerHTML = '';
+  const filtered = hotels.filter(h =>
+    h.name.toLowerCase().includes(filter.toLowerCase())
+  );
+  filtered.forEach(hotel => {
+    const card = document.createElement('div');
+    card.classList.add('hotel');
+    card.innerHTML = `
+      <img src="${hotel.img}" alt="${hotel.name}" loading="lazy" />
+      <h3>${hotel.name}</h3>
+      <p>${hotel.desc}</p>
+      <button class="btn" data-id="${hotel.id}">Book Hotel</button>
+    `;
+    hotelsContainer.appendChild(card);
+  });
+}
+displayHotels();
+
+hotelSearch.addEventListener('input', e => {
+  displayHotels(e.target.value);
+});
+
+/* Hotel Booking Logic */
+const hotelBookingList = document.getElementById('hotelBookingList');
+
+function loadHotelBookings() {
+  const bookings = JSON.parse(localStorage.getItem('hotelBookings') || '[]');
+  hotelBookingList.innerHTML = '';
+  if(bookings.length === 0){
+    hotelBookingList.innerHTML = '<li>No hotel bookings yet.</li>';
+    return;
+  }
+  bookings.forEach(b => {
+    const li = document.createElement('li');
+    li.textContent = `${b.name} (${b.cityName})`;
+    hotelBookingList.appendChild(li);
+  });
+}
+loadHotelBookings();
+
+hotelsContainer.addEventListener('click', e => {
+  if (e.target.tagName === 'BUTTON') {
+    const hotelId = e.target.dataset.id;
+    const hotel = hotels.find(h => h.id === hotelId);
+    if (!hotel) return;
+
+    // Save booking
+    let bookings = JSON.parse(localStorage.getItem('hotelBookings') || '[]');
+    bookings.push({ id: hotel.id, name: hotel.name, cityName: destinations.find(d => d.id === hotel.city)?.name || hotel.city });
+    localStorage.setItem('hotelBookings', JSON.stringify(bookings));
+    loadHotelBookings();
+
+    alert(`Hotel booked: ${hotel.name}`);
+  }
+});
+
+/* ===== Restaurants ===== */
+const restaurantsContainer = document.getElementById('restaurantsContainer');
+function displayRestaurants() {
+  restaurantsContainer.innerHTML = '';
+  restaurants.forEach(r => {
+    const card = document.createElement('div');
+    card.classList.add('restaurant');
+    card.innerHTML = `
+      <img src="${r.img}" alt="${r.name}" loading="lazy" />
+      <h3>${r.name}</h3>
+      <p>${r.desc}</p>
+    `;
+    restaurantsContainer.appendChild(card);
+  });
+}
+displayRestaurants();
+
+/* ===== Flight Booking ===== */
+const flightForm = document.getElementById('flightForm');
+const flightBookingList = document.getElementById('flightBookingList');
+const flightMessage = document.getElementById('flightMessage');
+
+function loadFlightBookings() {
+  const bookings = JSON.parse(localStorage.getItem('flightBookings') || '[]');
+  flightBookingList.innerHTML = '';
+  if(bookings.length === 0){
+    flightBookingList.innerHTML = '<li>No flight bookings yet.</li>';
+    return;
+  }
+  bookings.forEach(b => {
+    const li = document.createElement('li');
+    li.textContent = `From: ${b.from} To: ${b.to} Date: ${b.date}`;
+    flightBookingList.appendChild(li);
+  });
+}
+loadFlightBookings();
+
+flightForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const from = document.getElementById('flightFrom').value.trim();
+  const to = document.getElementById('flightTo').value.trim();
+  const date = document.getElementById('flightDate').value;
+
+  if(!from || !to || !date){
+    flightMessage.textContent = "Please fill all fields.";
+    flightMessage.style.color = "red";
+    return;
+  }
+  if(new Date(date) < new Date()){
+    flightMessage.textContent = "Flight date cannot be in the past.";
+    flightMessage.style.color = "red";
+    return;
+  }
+
+  // Save booking
+  let bookings = JSON.parse(localStorage.getItem('flightBookings') || '[]');
+  bookings.push({ from, to, date });
+  localStorage.setItem('flightBookings', JSON.stringify(bookings));
+  loadFlightBookings();
+
+  flightMessage.textContent = `Flight booked from ${from} to ${to} on ${date}.`;
+  flightMessage.style.color = "green";
+
+  flightForm.reset();
+});
+
+/* ===== Contact Form ===== */
+const contactForm = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if(!name || !email || !message){
+    formMessage.textContent = "Please fill all fields.";
+    formMessage.style.color = "red";
+    return;
+  }
+  formMessage.textContent = "Thank you for contacting us! We will get back to you soon.";
+  formMessage.style.color = "green";
+
+  contactForm.reset();
+});
+</script>
+
+</body>
+</html>
